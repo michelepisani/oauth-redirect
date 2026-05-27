@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>OAuth Redirect</title></head>
+<body>
+<p>Autenticazione in corso...</p>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const error = params.get('error');
+  
+  if (window.opener) {
+    window.opener.postMessage(
+      { type: 'META_OAUTH_CALLBACK', code: code, error: error },
+      '*'
+    );
+    window.close();
+  } else {
+    document.body.innerHTML = '<p>Errore: finestra opener non trovata.</p>';
+  }
+</script>
+</body>
+</html>
